@@ -2,14 +2,18 @@ import mongoose from "mongoose";
 import dotenv from 'dotenv';
 dotenv.config()
 
-const connectDB= async ()=>{
+const connectDB = async () => {
+  try {
+    mongoose.connection.on("connected", () => {
+      console.log("DB Connected");
+    })
 
-  mongoose.connection.on(`connected`,()=>{
-    console.log("DB Connected");
-  })
+    await mongoose.connect(`${process.env.MONGODB_URL}`, {
+      family: 4
+    });
+  } catch (error) {
+    console.log("mongoDB connection error:", error);
+  }
+};
 
-  await mongoose.connect(`${process.env.MONGODB_URI}`)
-
-}
-
-export default connectDB
+export default connectDB;
