@@ -7,6 +7,10 @@ const adminAuth=async (req,res,next)=>{
       return res.json({success:false,message:"Not Authorized Login Again"})
     }
     const token_decode=jwt.verify(token,process.env.JWT_SECRET);
+console.log("Token decoded:", token_decode) // ✅ ADD KARO
+    console.log("Expected:", process.env.ADMIN_EMAIL + process.env.ADMIN_PASSWORD) 
+    
+
     if(token_decode!==process.env.ADMIN_EMAIL+process.env.ADMIN_PASSWORD){
       return res.json({success:false,message:"Not Authorized Login Again"})
     }
