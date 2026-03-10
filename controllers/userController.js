@@ -90,6 +90,23 @@ res.json({succes:false,message:error.message})
 
 //ROUTE FOR ADMIN LOGIN
 const adminLogin=async (req,res)=>{
+  try{
+    const {email,password}=req.body
+
+    if(email===process.env.ADMIN_EMAIL&&password===process.env.ADMIN_PASSWORD){
+      const token =jwt.sign(email+password,process.env.JWT_SECRET);
+      res.json({sucess:true,token})
+
+    } else{
+      res.json({sucess:true,message:"INVALID CREDENTAILS"})
+
+    }
+
+  }catch(error){
+    console.log(error);
+res.json({succes:false,message:error.message})
+
+  }
 
 
 
